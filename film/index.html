@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-l="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One message, a short film by George Wahballah</title>
+<meta name="description" content="A customer's message folds into a paper plane and flies through a building where every room is a real project.">
+<link rel="canonical" href="https://georgewhba.github.io/film/">
+<meta property="og:type" content="video.other"><meta property="og:title" content="One message, a short film by George Wahballah">
+<meta property="og:description" content="A customer's message folds into a paper plane and flies through a building where every room is a real project.">
+<meta property="og:url" content="https://georgewhba.github.io/film/"><meta property="og:image" content="https://georgewhba.github.io/film/poster-en.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Kufam;src:url(/fonts/kufam-en.woff2);font-weight:700;font-display:swap;unicode-range:U+0-2FF,U+2000-206F}
+@font-face{font-family:Kufam;src:url(/fonts/kufam-ar.woff2);font-weight:700;font-display:swap;unicode-range:U+600-6FF,U+FB50-FEFC}
+@font-face{font-family:Plex;src:url(/fonts/plex-en-400.woff2);font-weight:400;font-display:swap;unicode-range:U+0-2FF,U+2000-206F}
+@font-face{font-family:Plex;src:url(/fonts/plex-ar-400.woff2);font-weight:400;font-display:swap;unicode-range:U+600-6FF,U+FB50-FEFC}
+@font-face{font-family:Plex;src:url(/fonts/plex-en-600.woff2);font-weight:600;font-display:swap;unicode-range:U+0-2FF,U+2000-206F}
+@font-face{font-family:Plex;src:url(/fonts/plex-ar-600.woff2);font-weight:600;font-display:swap;unicode-range:U+600-6FF,U+FB50-FEFC}
+:root{--ink:#14302f;--deep:#0e2524;--cream:#f6efe0;--mist:#c3d3d0;--lamp:#f3cf86;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html[data-l=en] [lang=ar]:not(html),html[data-l=ar] [lang=en]:not(html){display:none!important}
+body{margin:0;min-height:100svh;background:var(--ink);color:var(--mist);font:400 17px/1.75 Plex,system-ui,sans-serif;display:flex;flex-direction:column}
+header,footer{width:min(100% - 40px,1360px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header{padding-block:18px}footer{padding-block:20px 28px}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}
+.me{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:700 1.08rem Kufam,Plex,sans-serif;color:var(--cream)}
+.me svg{width:20px;height:28px;fill:currentColor}
+.txt{min-height:44px;display:inline-flex;align-items:center}.txt:hover{text-decoration:underline;text-underline-offset:.35em}
+main{flex:1;display:grid;place-items:center}
+.film{position:relative;width:min(100%,1360px,(100svh - 215px)*16/9);aspect-ratio:16/9;background:var(--deep)}
+video{display:block;width:100%;height:100%}
+.sound{position:absolute;inset:0;display:grid;place-items:end start;padding:clamp(12px,2.4vw,30px);width:100%}
+.sound span{background:var(--lamp);color:var(--ink);font-weight:600;padding:9px 20px;border-radius:3px;line-height:1.6}
+.sound:hover span{background:#fff}.on .sound{display:none}
+h1{margin:0;font:700 clamp(1.4rem,2.4vw,1.9rem)/1.4 Kufam,Plex,sans-serif;color:var(--cream)}
+p{margin:0;max-width:56ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:6px 22px;background:var(--lamp);color:var(--ink);font-weight:600;border-radius:3px}.btn:hover{background:#fff}
+@media(max-width:760px){.sound{inset:100% 0 auto;place-items:start center;padding:16px}}
+</style>
+</head>
+<body>
+<header><a class="me" href="/"><svg viewBox="0 0 22 31" aria-hidden="true"><path d="M3 0h16v5H3zM0 8h10v7H0zM12 8h10v7H12zM0 16h10v7H0zM0 24h10v7H0zM12 24h10v7H12z"/><path fill="#f3cf86" d="M12 16h10v7H12z"/></svg><span lang="ar">جورج وهب الله</span><span lang="en">George Wahballah</span></a>
+<button class="txt" id="lang" type="button"><span lang="ar">English</span><span lang="en">العربية</span></button></header>
+<main><div class="film"><video id="v" playsinline muted autoplay loop preload="auto" poster="poster-ar.jpg" src="one-message-ar.mp4"></video>
+<button class="sound" id="sound" type="button"><span lang="ar">شغّل الصوت</span><span lang="en">Play with sound</span></button></div></main>
+<footer><div><h1><span lang="ar">رسالة واحدة</span><span lang="en">One message</span></h1>
+<p><span lang="ar">كل غرفة في المبنى مشروع حقيقي من مشاريعي.</span><span lang="en">Every room in the building is one of my real projects.</span></p></div>
+<a class="btn" href="/"><span lang="ar">شاهد المشاريع</span><span lang="en">See the projects</span></a></footer>
+<script>
+{
+  const root = document.documentElement, v = document.getElementById('v'), film = v.parentElement;
+  const set = l => { root.dataset.l = root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr'; const on = film.classList.contains('on'); v.poster = `poster-${l}.jpg`; v.src = `one-message-${l}.mp4`; if (on) v.play().catch(() => {}); try { localStorage.lang = l; } catch {} };
+  document.getElementById('lang').onclick = () => { const l = root.dataset.l === 'ar' ? 'en' : 'ar'; set(l); history.replaceState(null, '', '#' + l); };
+  // it opens moving and silent; one press starts it again with sound and the usual controls
+  document.getElementById('sound').onclick = () => { film.classList.add('on'); v.muted = false; v.loop = false; v.controls = true; v.currentTime = 0; v.play().catch(() => {}); v.focus(); };
+  let l = location.hash.slice(1); if (!/^(ar|en)$/.test(l)) { try { l = localStorage.lang; } catch {} } if (!/^(ar|en)$/.test(l)) l = /^ar/.test(navigator.language) ? 'ar' : 'en'; if (l !== 'ar') set(l);
+}
+</script>
+</body>
+</html>
