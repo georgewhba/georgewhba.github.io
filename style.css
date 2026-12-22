@@ -1,0 +1,39 @@
+@font-face{font-family:Plex;src:url(/fonts/plex-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(/fonts/plex-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#1b2a41;--text:#2b3442;--muted:#5a6575;--line:#d9dee5;--link:#0b5c8a;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font:400 17px/1.65 Plex,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:20px}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+h1,h2{color:var(--ink);line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 16px}
+h2{font-size:1.3rem;margin:36px 0 10px}
+.lead{font-size:1.15rem;max-width:62ch;margin:0 0 16px}
+[dir=rtl]{max-width:62ch}
+img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.intro{padding-block:56px 32px}
+.intro [dir=rtl]{color:var(--muted);margin:0}
+.grid{list-style:none;padding:0;margin:0;display:grid;gap:40px 32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+.grid h2{margin:14px 0 4px}
+.grid p{margin:0;color:var(--muted)}
+.grid a{text-decoration:none}
+.grid a:hover h2{text-decoration:underline;text-underline-offset:4px}
+nav{padding-block:20px}
+.narrow{max-width:860px}
+.project{padding-block:20px 0}
+figure{margin:28px 0 0}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
+.project ul{padding-inline-start:22px;margin:0}
+.project li{margin-block:6px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
+.btn{background:var(--ink);color:#fff;padding:10px 18px;text-decoration:none;border-radius:4px}
+.btn:hover{background:var(--link)}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:32px 0;padding-block:20px;border-block:1px solid var(--line)}
+dt{color:var(--muted)}
+dd{margin:0}
+.ar{font-size:1.05rem}
+.next{margin-top:40px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-block:24px 48px;color:var(--muted)}
+footer a{margin-inline-start:12px}
+@media(max-width:520px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}.intro{padding-block:36px 24px}}

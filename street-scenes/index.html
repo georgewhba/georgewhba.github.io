@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Street scene segmentation | George Wahballah</title>
+<meta name="description" content="A neural network that labels every pixel of a street image.">
+<link rel="canonical" href="https://georgewhba.github.io/street-scenes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Street scene segmentation | George Wahballah">
+<meta property="og:description" content="A neural network that labels every pixel of a street image.">
+<meta property="og:url" content="https://georgewhba.github.io/street-scenes/">
+<meta property="og:image" content="https://georgewhba.github.io/images/street-scenes.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b2a41'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'%3EGW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav class="wrap narrow"><a href="/">George Wahballah</a></nav>
+<main class="wrap narrow project">
+<h1>Street scene segmentation</h1>
+<p class="lead">A U-Net model that labels every pixel in a street image: road, car, tree, building, person. I built it while studying, together with a model that predicts the style and the artist of a painting.</p>
+
+<figure><img src="/images/street-scenes.jpg" width="1200" height="627" alt="Street scene segmentation"><figcaption>The image shows generated practice scenes with their correct labels. It is not the output of the model.</figcaption></figure>
+<h2>What it does</h2>
+<ul>
+<li>U-Net with residual blocks and attention</li><li>A generator that draws practice street scenes with correct labels</li><li>Loss functions chosen for small, rare objects</li><li>A second project that predicts style and artist from one network</li><li>Heat maps that show which part of a painting the model looked at</li>
+</ul>
+<dl><dt>Built with</dt><dd>Python, TensorFlow, Keras, PyTorch</dd><dt>First version</dt><dd>2024</dd></dl>
+<p class="ar" dir="rtl" lang="ar">نموذج U-Net يحدد نوع كل بكسل في صورة الشارع: طريق، سيارة، شجرة، مبنى، شخص. نفذته أثناء الدراسة مع نموذج آخر يتعرف على أسلوب اللوحة والفنان.</p>
+<p>The code is private. <a href="https://www.linkedin.com/in/georgewhba">Send me a message</a> if you want to see it or talk about something similar.</p>
+<p class="next">Next project: <a href="/watar/">Watar</a></p>
+</main>
+<footer class="wrap">
+<p>Available for freelance work. <a href="https://www.linkedin.com/in/georgewhba">LinkedIn</a> <a href="https://github.com/georgewhba">GitHub</a></p>
+</footer>
+</body>
+</html>
